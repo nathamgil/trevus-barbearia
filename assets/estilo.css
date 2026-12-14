@@ -256,6 +256,7 @@ h3{font-size:1.1rem;letter-spacing:.04em}
 .dia .num{display:block;font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.15}
 .dia .mes{display:block;font-size:.64rem;color:var(--cinza-fraco);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .titulo-dia{font-size:.9rem;color:var(--cinza);margin-bottom:1rem}
+.aviso-dias{font-size:.88rem;line-height:1.4;margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ouro);background:rgba(215,174,79,.12);border-radius:6px}
 .titulo-dia:first-letter{text-transform:uppercase}
 
 /* grade de horários */

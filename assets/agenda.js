@@ -133,9 +133,19 @@
   function demoSlots(dataIso, dur, barbeiroId, servicos) {
     var ids = (barbeiroId ? [barbeiroId] : CFG.barbeirosDemo.map(function (b) { return b.id; }))
       .filter(function (id) { return !servicos || fazTodos(servicos, id); });
+    if (servicos && regraDias(servicos, dataIso)) return [];
     var todos = {};
     ids.forEach(function (id) { demoSlotsBarbeiro(dataIso, dur, id).forEach(function (h) { todos[h] = true; }); });
     return Object.keys(todos).sort();
+  }
+  // serviço que não marca em certos dias (corte infantil: só de segunda a quinta)
+  function regraDias(servicos, dataIso) {
+    var dow = dataIso ? deIso(dataIso).getDay() : null;
+    for (var i = 0; i < servicos.length; i++) {
+      var bl = servicos[i].dias_bloqueados;
+      if (bl && bl.length && (dow === null || bl.indexOf(dow) >= 0)) return servicos[i];
+    }
+    return null;
   }
   function demoCreditos(tel) {
     var t = soDigitos(tel), out = {};
@@ -562,6 +572,11 @@
 
   function carregaDias() {
     caixaHoras.innerHTML = ''; tituloDia.textContent = '';
+    var avisoDias = $('#aviso-dias', raiz);
+    if (!avisoDias) { avisoDias = el('p', 'aviso-dias'); avisoDias.id = 'aviso-dias'; fita.parentNode.insertBefore(avisoDias, fita); }
+    var sr = regraDias(estado.escolhidos, null);
+    avisoDias.textContent = sr ? sr.nome + ' só é marcado ' + (sr.regra_dias || 'em alguns dias') + '. Os outros dias aparecem apagados.' : '';
+    avisoDias.hidden = !sr;
     fitaDias(fita, function () { return API.dias(estado.escolhidos, barbeiroEscolhido()); }, function (dia) {
       estado.dia = dia; estado.hora = null;
       var f = CFG.feriados && CFG.feriados[dia];

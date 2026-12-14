@@ -90,7 +90,7 @@ window.TV = {
     { id:'corte',             nome:'Corte',                 descricao:'Corte de cabelo e acabamento.',                       preco_centavos:3000,  a_partir_de:false, duracao_min:30, categoria:'Cabelo' },
     { id:'corte-tesoura',     nome:'Corte na tesoura',      descricao:'Todo na tesoura, pra quem quer volume e caimento.',   preco_centavos:3500,  a_partir_de:false, duracao_min:40, categoria:'Cabelo' },
     { id:'corte-todo-um',     nome:'Corte todo por um',     descricao:'Máquina num pente só, rápido e no ponto.',            preco_centavos:2500,  a_partir_de:false, duracao_min:15, categoria:'Cabelo' },
-    { id:'corte-infantil',    nome:'Corte infantil',        descricao:'Para crianças de até 6 anos.',                        preco_centavos:3500,  a_partir_de:false, duracao_min:30, categoria:'Cabelo' },
+    { id:'corte-infantil',    nome:'Corte infantil',        descricao:'Para crianças de até 6 anos. Só de segunda a quinta.', preco_centavos:3500,  a_partir_de:false, duracao_min:30, categoria:'Cabelo', dias_bloqueados:[5,6,0], regra_dias:'de segunda a quinta' },
     { id:'corte-barba',       nome:'Corte e barba',         descricao:'O combo completo. Sai pronto pra semana.',            preco_centavos:4500,  a_partir_de:false, duracao_min:50, categoria:'Combos' },
     { id:'corte-pigmentacao', nome:'Corte e pigmentação',   descricao:'Corte com pigmentação para fechar as falhas.',        preco_centavos:4500,  a_partir_de:false, duracao_min:45, categoria:'Combos' },
     { id:'barba',             nome:'Barba',                 descricao:'Toalha quente, navalha e finalização.',               preco_centavos:2000,  a_partir_de:false, duracao_min:20, categoria:'Barba' },
