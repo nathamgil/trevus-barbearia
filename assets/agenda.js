@@ -575,7 +575,15 @@
     var avisoDias = $('#aviso-dias', raiz);
     if (!avisoDias) { avisoDias = el('p', 'aviso-dias'); avisoDias.id = 'aviso-dias'; fita.parentNode.insertBefore(avisoDias, fita); }
     var sr = regraDias(estado.escolhidos, null);
-    avisoDias.textContent = sr ? sr.nome + ' só é marcado ' + (sr.regra_dias || 'em alguns dias') + '. Os outros dias aparecem apagados.' : '';
+    var hojeIso = iso(new Date());
+    var datasFora = sr && sr.datas_bloqueadas ? sr.datas_bloqueadas.filter(function (d) { return d >= hojeIso; }).sort() : [];
+    var txtDatas = '';
+    if (datasFora.length) {
+      var ds = datasFora.map(function (d) { return String(+d.slice(8, 10)); });
+      txtDatas = ' Também não tem nos dias ' + (ds.length > 1 ? ds.slice(0, -1).join(', ') + ' e ' + ds[ds.length - 1] : ds[0]) +
+        '/' + datasFora[datasFora.length - 1].slice(5, 7) + '.';
+    }
+    avisoDias.textContent = sr ? sr.nome + ' só é marcado ' + (sr.regra_dias || 'em alguns dias') + '.' + txtDatas + ' Os outros dias aparecem apagados.' : '';
     avisoDias.hidden = !sr;
     fitaDias(fita, function () { return API.dias(estado.escolhidos, barbeiroEscolhido()); }, function (dia) {
       estado.dia = dia; estado.hora = null;

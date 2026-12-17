@@ -63,6 +63,13 @@ window.TV = {
     };
   })(),
 
+  // Dias extras (o banco é quem manda: tabela expediente_extra). Aqui só p/ o painel mostrar.
+  diasExtras: {
+    '2026-12-22': { kelson: 1, junior: 1, hariel: 1 },
+    '2026-12-28': { kelson: 1, junior: 1, hariel: 1 },
+    '2026-12-29': { kelson: 1, junior: 1, hariel: 1 }
+  },
+
   // Feriados: o dia vira esta faixa, sem almoço. Nacionais 8h-12h, locais 8h-17h.
   feriados: {
     '2026-11-02': ['Finados', '08:00', '12:00'],

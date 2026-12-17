@@ -680,6 +680,7 @@
 
   function expedienteDe(barbeiroId, d) {
     var b = barbeiroPorId(barbeiroId); if (!b) return null;
+    if (CFG.diasExtras && CFG.diasExtras[d] && CFG.diasExtras[d][b.slug]) return { aberto: true, abre: '08:00', fecha: '20:00', pausa: ['12:00', '13:00'] };
     var exp = (CFG.expediente[b.slug] || {})[deIso(d).getDay()];
     return exp && exp.aberto ? exp : null;
   }
